@@ -6,6 +6,12 @@
 #   type: project | event | work | examination | other
 #   link: https://example.com   # 任意
 #   linkText: 詳細               # 任意（link とセットで表示）
+- id: "yapc26tokyolt"
+  title: "YAPC::Tokyo 2026 即席LTワークショップ「ベスト即席LT賞」受賞・本編 Lightning Talks 登壇"
+  date: 2026-11-28T15:00:00.000Z
+  type: event
+  link: "https://x.com/itojum1230/status/2126943446388908540"
+  linkText: "Xでのポスト"
 - id: "j07678zmk662"
   title: "Google Devs' Innovative Crosstalk TECHセッション"
   date: 2026-08-01T15:00:00.000Z
