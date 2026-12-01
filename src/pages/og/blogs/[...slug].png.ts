@@ -4,14 +4,17 @@
  */
 import { getCollection } from "astro:content";
 import type { APIRoute, GetStaticPaths } from "astro";
-import type { BlogEntry } from "@/libs/blog";
+import { type BlogEntry, isPublished } from "@/libs/blog";
 import { generateEyecatch } from "@/libs/eyecatch";
 
 // sharp を使うため必ずビルド時に静的ファイルとして出力する
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
-	const entries = await getCollection("blogs", (entry) => !entry.data.eyecatch);
+	const entries = await getCollection(
+		"blogs",
+		(entry) => !entry.data.eyecatch && isPublished(entry),
+	);
 	return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
