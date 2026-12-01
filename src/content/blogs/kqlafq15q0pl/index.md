@@ -1,6 +1,6 @@
 ---
 title: "ファンタジーマップシミュレーター紹介ブログ —— 放置ゲー・incremental game Advent Calendar 2026"
-description: ""
+description: "仮想世界で国家の興亡を眺める放置系SLG「ファンタジーマップシミュレーター」を、自作マップ「Real World Map 2026」のプレイ記録とともに紹介します。"
 publishedAt: 2026-12-01
 # eyecatch: ./eyecatch.png
 category: "エンタメ"
