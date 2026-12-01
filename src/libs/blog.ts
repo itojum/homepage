@@ -39,13 +39,21 @@ const byPublishedAtDesc = (a: BlogEntry, b: BlogEntry) =>
 	b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
 
 /**
+ * 公開判定の基準時刻（モジュール読み込み時に 1 度だけ決める）
+ *
+ * 呼び出しごとに現在時刻を取ると、ビルド中に publishedAt をまたいだ記事が
+ * 一覧には載るのに詳細ページは無い、といった食い違いが起きるため、ビルド内で共通の時刻を使う。
+ */
+const BUILD_TIME = new Date();
+
+/**
  * 記事が公開済みか（publishedAt がビルド時刻以前か）
  *
  * publishedAt が未来の記事は予約投稿として扱い、本番ビルドには含めない。
  * 公開時刻になったら .github/workflows/scheduled-publish.yml が再ビルドを起動して公開する。
  * `pnpm dev` では確認しやすいよう予約投稿も表示する。
  */
-export const isPublished = (entry: BlogEntry, now: Date = new Date()): boolean =>
+export const isPublished = (entry: BlogEntry, now: Date = BUILD_TIME): boolean =>
 	import.meta.env.DEV || entry.data.publishedAt.getTime() <= now.getTime();
 
 /** 公開済み記事のエントリを新しい順に取得 */
