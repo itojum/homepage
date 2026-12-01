@@ -177,11 +177,8 @@ pnpm blog:new --title "記事タイトル" [--slug my-post] [--category 技術] 
 ```
 
 - 事前に Settings > Actions > General > Workflow permissions の「Allow GitHub Actions to create and approve pull requests」を有効にしてください
-- `GITHUB_TOKEN` で作成した PR では他のワークフローが発火しないため、挨拶コメント（後述）は投稿されません
 
 ### 記事のレビュー
-
-`src/content/blogs/**` を変更する PR を作成すると、`blog-review.yml` が挨拶コメントを投稿します。
 
 記事のレビューは GitHub Copilot code review を使います。レビュー基準は `.github/instructions/blog-review.instructions.md` にあり、`src/content/blogs/**` のファイルにだけ適用されます。
 Copilot は指示ファイルの先頭 4,000 文字しか読まないため、詳しい基準は `.claude/skills/blog-review/SKILL.md` に置き、指示ファイルはその要約にしています。基準を変えるときは両方を更新してください。

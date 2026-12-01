@@ -7,11 +7,6 @@ name: ブログ執筆用 PR を作成
 # 必要な設定
 #   Settings > Actions > General > Workflow permissions で
 #   「Allow GitHub Actions to create and approve pull requests」を有効にすること（無効だと PR 作成に失敗する）
-#
-# 注意
-#   GITHUB_TOKEN で作成した push / PR は他のワークフローを発火させない（無限ループ防止の仕様）。
-#   そのためこの PR の作成時点では blog-review.yml の「opened」（挨拶コメント）は動かない。
-#   記事のレビューはワークフローではなく Copilot code review が行う。
 
 on:
   workflow_dispatch:
