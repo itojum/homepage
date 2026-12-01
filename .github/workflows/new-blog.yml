@@ -105,7 +105,7 @@ jobs:
 
           1. このブランチ（\`${BRANCH}\`）を checkout して記事を書く
           2. 画像は記事と同じフォルダに置き、相対パスで参照する
-          3. push するたびに GitHub Copilot が記事をレビューしてコメントします（\`.github/instructions/blog-review.instructions.md\`）
+          3. GitHub Copilot に記事のレビューを依頼できます（\`.github/instructions/blog-review.instructions.md\`）
           4. 公開するときは frontmatter の \`description\` / \`eyecatch\` / \`tags\` を埋めて Ready for review にする
 
           > この PR は GitHub Actions（\`new-blog.yml\`）で作成しました。

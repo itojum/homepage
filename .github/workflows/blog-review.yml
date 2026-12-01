@@ -1,10 +1,7 @@
 name: ブログレビュー
 
 # ブログ記事の PR を作成したとき（opened）に挨拶コメントを投稿する。
-# 記事のレビューは GitHub Copilot code review が行う（このワークフローでは実行しない）。
-#   - レビュー基準: .github/instructions/blog-review.instructions.md（src/content/blogs 配下にだけ適用される）
-#   - 自動でレビューさせるには、Settings > Rules > Rulesets で main 向けのルールセットを作り、
-#     「Automatically request Copilot code review」と「Review new pushes」「Review draft pull requests」を有効にする
+# 記事のレビューは GitHub Copilot code review で行う（基準: .github/instructions/blog-review.instructions.md）。
 #
 # 注意
 #   new-blog.yml が GITHUB_TOKEN で作成した PR では opened が発火しない（GITHUB_TOKEN による操作は
@@ -35,7 +32,7 @@ jobs:
           gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$(cat <<'EOF'
           ## ✍️ ブログ執筆おつかれさまです！
 
-          この PR に記事（`src/content/blogs/**`）を push するたびに、GitHub Copilot が自動でレビューしてコメントします。
+          記事のレビューは GitHub Copilot code review で行います。
           レビュー基準は `.github/instructions/blog-review.instructions.md` にまとめています。
 
           - 書きかけのうちは Draft PR のままで大丈夫です

@@ -179,25 +179,13 @@ pnpm blog:new --title "記事タイトル" [--slug my-post] [--category 技術] 
 - 事前に Settings > Actions > General > Workflow permissions の「Allow GitHub Actions to create and approve pull requests」を有効にしてください
 - `GITHUB_TOKEN` で作成した PR では他のワークフローが発火しないため、挨拶コメント（後述）は投稿されません
 
-### 記事の自動レビュー
+### 記事のレビュー
 
-`src/content/blogs/**` を変更する PR では、次のように動きます。
+`src/content/blogs/**` を変更する PR を作成すると、`blog-review.yml` が挨拶コメントを投稿します。
 
-| タイミング | 動作 |
-| --- | --- |
-| PR を作成したとき | `blog-review.yml` が挨拶コメントを投稿 |
-| PR を作成したとき / push したとき | GitHub Copilot が記事をレビュー |
-
-Copilot は `.github/instructions/blog-review.instructions.md` の基準に従って、変更行へのコメントとレビューの概要を残します。
-この指示ファイルは `src/content/blogs/**` にだけ適用されます。Copilot code review は指示ファイルの先頭 4,000 文字しか読まないため、詳しい基準は `.claude/skills/blog-review/SKILL.md` に置き、指示ファイルはその要約にしています。基準を変えるときは両方を更新してください。
+記事のレビューは GitHub Copilot code review を使います。レビュー基準は `.github/instructions/blog-review.instructions.md` にあり、`src/content/blogs/**` のファイルにだけ適用されます。
+Copilot は指示ファイルの先頭 4,000 文字しか読まないため、詳しい基準は `.claude/skills/blog-review/SKILL.md` に置き、指示ファイルはその要約にしています。基準を変えるときは両方を更新してください。
 手元の Claude Code でも「blog-review スキルでこの記事をレビューして」のように使えます。
-
-事前に次の設定が必要です。
-
-1. GitHub Copilot のプランで Copilot code review を使える状態にする
-2. Settings > Rules > Rulesets で `main` を対象とするブランチルールセットを作成し、「Automatically request Copilot code review」を有効にする
-   - push のたびにレビューさせるには「Review new pushes」を、Draft PR もレビューさせるには「Review draft pull requests」を有効にする
-   - ルールセットはパスで絞り込めないため、記事以外の PR も Copilot がレビューします
 
 ## Cloudflare R2 の初期設定
 
