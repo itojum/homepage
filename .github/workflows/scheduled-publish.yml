@@ -1,17 +1,19 @@
 name: 予約投稿の公開
 
 # publishedAt が未来の記事は予約投稿としてビルドに含まれない（src/libs/blog.ts の isPublished）。
-# 1 時間ごとに main の記事を調べ、公開時刻を迎えた記事があれば
+# 1 時間ごとに main の記事を調べ、公開時刻を迎えたのに公開中のサイトの RSS に載っていない記事があれば
 # Cloudflare Workers Builds の Deploy Hook を叩いて再ビルドし、記事を公開する。
+# 実際のサイトと比べるため、実行の失敗や欠落があっても次回以降に再ビルドされる（直近 7 日の記事が対象）。
 #
 # 必要な設定（Settings > Secrets and variables > Actions）
-#   Secrets: CLOUDFLARE_DEPLOY_HOOK_URL
+#   Secrets:   CLOUDFLARE_DEPLOY_HOOK_URL
 #     Cloudflare ダッシュボードの Workers & Pages > 対象の Worker > Settings > Builds > Deploy Hooks で
 #     main ブランチ向けに作成した URL（URL 自体が認証情報になるため必ず Secret に登録する）
+#   Variables: SITE_URL（公開中のサイトの URL。例: https://example.com）
 #
 # 注意
 #   GitHub Actions の定期実行は数分〜数十分遅れることがあるため、公開は publishedAt ちょうどにはならない。
-#   取りこぼし防止のため直近 2 時間を対象にしており、同じ記事で再ビルドが 2 回走ることがある（害はない）。
+#   再ビルドの完了前に次の実行が来ると、同じ記事で再ビルドが重複することがある（害はない）。
 #   手動実行（workflow_dispatch）では予約投稿の有無にかかわらず再ビルドできる。
 
 on:
@@ -48,8 +50,15 @@ jobs:
 
       - name: 公開時刻を迎えた予約投稿を探す
         id: check
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
         # 外部パッケージを使わないスクリプトのため依存のインストールは不要
-        run: node scripts/check-scheduled-posts.js --window-minutes 120
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::error::変数 SITE_URL が未設定です"
+            exit 1
+          fi
+          node scripts/check-scheduled-posts.js --site-url="$SITE_URL" --lookback-days=7
 
       - name: 再ビルドを起動
         if: steps.check.outputs.due == 'true' || inputs.force
