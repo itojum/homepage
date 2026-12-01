@@ -103,6 +103,7 @@ console.log("hello");
 ````
 
 - 下書きはブランチ / PR 上で管理し、`main` にマージした時点で公開されます（下書き用のフラグはありません）
+- `publishedAt` を未来の日時にすると予約投稿になります（後述）
 - 画像を使わない記事は `src/content/blogs/<slug>.md` でも構いません
 - `eyecatch` を省略すると、タイトルと公開日を入れたアイキャッチ画像がビルド時に自動生成されます（`/og/blogs/<slug>.png`。生成処理は `src/libs/eyecatch.ts`）
 - ビルド時に相対パスの画像は `${IMAGE_BASE_URL}/blogs/<slug>/<ファイル名>` に書き換えられます
@@ -112,6 +113,25 @@ console.log("hello");
   - `foo.png` と `foo.jpg` のように、変換後に同じ名前になる画像は同じフォルダに置けません
   - `pnpm images:build` で、アップロードされる画像を `.blog-images/` に書き出して確認できます
 - 同期はファイルサイズで差分判定するため、画像を差し替えるときはファイル名を変えてください
+
+### 予約投稿
+
+`publishedAt` が未来の日時の記事は、`main` にマージしてもその時刻まではビルドに含まれません（一覧・詳細ページ・RSS・サイトマップ・検索のいずれにも出ません）。
+公開時刻を迎えると GitHub Actions（`scheduled-publish.yml`）が Cloudflare Workers Builds の再ビルドを起動し、記事が公開されます。
+
+```yaml
+publishedAt: 2026-12-24T18:00:00+09:00   # 日本時間 12/24 18:00 に公開
+```
+
+- 時刻を指定するときは `+09:00` を付けて日本時間で書いてください。日付のみ（`2026-12-24`）やタイムゾーンなしの値は UTC として扱われるため、日付のみだと日本時間の 9:00 に公開されます
+- ワークフローは毎時 5 分に動くため、実際の公開は指定時刻から最大 1 時間程度（GitHub Actions の遅延があればそれ以上）遅れます
+- `pnpm dev` では予約投稿も表示されます。Cloudflare のプレビューデプロイでは表示されません
+- Actions タブから手動実行（`force` を有効）すると、すぐに再ビルドできます
+
+事前に次の設定が必要です。
+
+1. Cloudflare ダッシュボードの Workers & Pages > 対象の Worker > Settings > Builds > Deploy Hooks で、`main` ブランチ向けの Deploy Hook を作成する
+2. 発行された URL を Settings > Secrets and variables > Actions の Secrets に `CLOUDFLARE_DEPLOY_HOOK_URL` として登録する（URL を知っていれば誰でもビルドを起動できるため公開しないこと）
 
 ### 埋め込み・リンクカード
 
