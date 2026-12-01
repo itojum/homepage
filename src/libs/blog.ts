@@ -38,9 +38,19 @@ export const toBlog = (entry: BlogEntry): Blog => {
 const byPublishedAtDesc = (a: BlogEntry, b: BlogEntry) =>
 	b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
 
+/**
+ * 記事が公開済みか（publishedAt がビルド時刻以前か）
+ *
+ * publishedAt が未来の記事は予約投稿として扱い、本番ビルドには含めない。
+ * 公開時刻になったら .github/workflows/scheduled-publish.yml が再ビルドを起動して公開する。
+ * `pnpm dev` では確認しやすいよう予約投稿も表示する。
+ */
+export const isPublished = (entry: BlogEntry, now: Date = new Date()): boolean =>
+	import.meta.env.DEV || entry.data.publishedAt.getTime() <= now.getTime();
+
 /** 公開済み記事のエントリを新しい順に取得 */
 export const getPublishedBlogEntries = async (): Promise<BlogEntry[]> => {
-	const entries = await getCollection("blogs");
+	const entries = await getCollection("blogs", (entry) => isPublished(entry));
 	return entries.sort(byPublishedAtDesc);
 };
 
