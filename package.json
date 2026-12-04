@@ -14,7 +14,7 @@
 		"blog:new": "node scripts/new-blog.js"
 	},
 	"dependencies": {
-		"@astrojs/rss": "^4.0.19",
+		"@astrojs/rss": "^4.0.20",
 		"@astrojs/sitemap": "^3.7.6",
 		"@iconify-json/ri": "^1.2.10",
 		"astro": "^5.18.2",
