@@ -22,7 +22,7 @@
 		"astro-pagefind": "^2.0.1",
 		"dotenv": "^18.0.10",
 		"rehype-pretty-code": "^0.14.6",
-		"sharp": "^0.35.5",
+		"sharp": "^0.35.6",
 		"shiki": "^4.6.0",
 		"unist-util-visit": "^5.2.0"
 	},
