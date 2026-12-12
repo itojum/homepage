@@ -2,7 +2,7 @@
 title: "RubyWorld Conference 2026 登壇・参加レポート"
 description: ""
 publishedAt: 2026-12-12
-# eyecatch: ./eyecatch.png
+eyecatch: ./speaker_nameplate.png
 # category: 技術
 tags: []
 ---
