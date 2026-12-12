@@ -11,6 +11,7 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import { rehypeCodeBlockMeta } from './src/libs/richText/rehypeCodeBlockMeta';
 import { remarkBlogImages } from './src/libs/richText/remarkBlogImages';
 import { remarkEmbeds } from './src/libs/richText/remarkEmbeds';
+import { remarkImageCaptions } from './src/libs/richText/remarkImageCaptions';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -41,7 +42,7 @@ export default defineConfig({
 	site: siteUrl,
 	markdown: {
 		syntaxHighlight: false,
-		remarkPlugins: [remarkEmbeds],
+		remarkPlugins: [remarkEmbeds, remarkImageCaptions],
 		rehypePlugins: [
 			rehypeCodeBlockMeta,
 			[
