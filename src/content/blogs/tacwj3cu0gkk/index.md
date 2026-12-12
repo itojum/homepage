@@ -90,3 +90,5 @@ https://speakerdeck.com/itojum/ruby-gasshuku-no-gemu-o-he-rubyworldconference202
 RubyWorld Conferenceの参加は去年に引き続き二回目でしたが、多くの人とお話しできたり、噂の佐香ややおでん電車に行けたので、去年の何倍も楽しめました！また、来年以降も継続的に参加していきたいです！
 
 ではまた。
+
+![しまねっことおまっちぇと写真撮ったやつ](./shimanekko.png)
