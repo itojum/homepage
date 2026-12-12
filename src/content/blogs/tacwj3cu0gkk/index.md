@@ -72,7 +72,7 @@ https://2026.rubyworld-conf.org/ja/program/sessions/session-06/
 まず、背景情報として、私は島根県出雲市生まれ、鳥取県米子市育ちです。その縁あって、学生時代にRuby合宿というイベントに参加し、チームでゲームを作りました。[Ruby合宿についてはこちら](https://www.rubycamp.jp/)
 
 そんなゲームをブラウザゲームとしてPicoRuby.wasmで移植した話をしました。
-移植には、DXRubyの同じIFを持った[picodx](https://github.com/itojum/picodx)というライブラリを自作し使用しました。
+移植には、DXRubyと同じインターフェース（IF）を持った[picodx](https://github.com/itojum/picodx)というライブラリを自作し使用しました。
 
 登壇後に結構質問をいただいたこととして、「発表ではあまり言及していなかったけど、ブラウザに移植する方は難しくなかったの？」というものがありました。picodxはあくまで、DXRubyと同じIFを持っているだけなので、中身としてはただのCanvasなどのDOM操作と制御をしているだけのライブラリです。なので、DirectXやDXRubyの中身自体とは関係なく移植ができたのでそこは問題ではなかったです。
 
