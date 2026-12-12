@@ -81,6 +81,7 @@ https://2026.rubyworld-conf.org/ja/program/sessions/session-06/
 https://x.com/smarthr_dev/status/2128708306139320702?a=HL7KGCsgR11rjSEoao8&s=20
 
 資料はこちら
+
 https://speakerdeck.com/itojum/ruby-gasshuku-no-gemu-o-he-rubyworldconference2026
 
 ## おわりに
