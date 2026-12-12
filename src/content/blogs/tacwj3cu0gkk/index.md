@@ -4,7 +4,7 @@ description: "島根県松江市で開催されたRubyWorld Conference 2026に�
 publishedAt: 2026-12-12
 eyecatch: ./speaker_nameplate.png
 # category: 技術
-tags: []
+tags: ["Ruby", "参加レポート"]
 ---
 
 こんにちは。いとじゅんです。
