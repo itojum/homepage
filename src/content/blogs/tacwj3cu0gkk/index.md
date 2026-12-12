@@ -1,6 +1,6 @@
 ---
 title: "RubyWorld Conference 2026 登壇・参加レポート"
-description: ""
+description: "島根県松江市で開催されたRubyWorld Conference 2026に参加・登壇しました。基調講演や表彰式の感想、PicoRuby.wasmでDXRubyゲームをブラウザへ移植した話、地元で登壇した経験を振り返ります。"
 publishedAt: 2026-12-12
 eyecatch: ./speaker_nameplate.png
 # category: 技術
